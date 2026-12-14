@@ -1,0 +1,35 @@
+.buscador { position: relative; }
+
+.caja {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 5px 8px; min-height: 38px;
+  border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: text;
+}
+.caja:focus-within { border-color: #5b0b0b; box-shadow: 0 0 5px rgba(91, 11, 11, 0.4); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #700000; color: #fff; border-radius: 14px;
+  padding: 3px 4px 3px 10px; font-size: 13px;
+}
+.chip button {
+  background: transparent; border: none; color: #fff; cursor: pointer;
+  font-size: 16px; line-height: 1; padding: 0 4px;
+}
+
+.caja input {
+  flex: 1; min-width: 140px; border: none; outline: none;
+  font-size: 14px; padding: 4px; background: transparent;
+}
+
+.lista {
+  position: absolute; z-index: 20; left: 0; right: 0; margin: 4px 0 0; padding: 4px 0;
+  list-style: none; max-height: 220px; overflow-y: auto;
+  background: #fff; border: 1px solid #ccc; border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.lista li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; cursor: pointer; font-size: 14px; }
+.lista li:hover { background: #fbf0f0; }
+.lista small { color: #700000; white-space: nowrap; }
+.lista .vacio { color: #888; cursor: default; }
+.lista .vacio:hover { background: transparent; }

@@ -28,17 +28,20 @@ label {
   color: #333;
 }
 
-input {
+input,
+select {
   width: 100%;
   padding: 10px;
   margin-top: 6px;
   border: 1px solid #ccc;
   border-radius: 6px;
   font-size: 1rem;
+  background-color: #fff;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-input:focus {
+input:focus,
+select:focus {
   border-color: #5b0b0b;
   box-shadow: 0 0 5px rgba(91, 11, 11, 0.4);
   outline: none;

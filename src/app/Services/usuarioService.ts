@@ -3,13 +3,14 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Usuario } from '../Models/Usuario';
 import { Observable } from 'rxjs';
+import { environment } from '../Enviroment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UsuarioService {
   private readonly http = inject(HttpClient);
-  private readonly api = 'http://localhost:8080/Usuario';
+ private api= `${environment.apiUrl}/Usuario`;
 
   todos(): Observable<Usuario[]> {
     return this.http.get<Usuario[]>(`${this.api}/Todos`);

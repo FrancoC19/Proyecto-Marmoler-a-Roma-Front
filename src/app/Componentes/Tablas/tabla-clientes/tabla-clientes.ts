@@ -4,6 +4,7 @@ import { cliente } from '../../../Models/Cliente';
 import { FormsModule } from '@angular/forms';
 import { FormularioClientes } from '../../Formularios/formulario-clientes/formulario-clientes';
 import { AuthService } from '../../../Services/auth-service';
+import { DialogService } from '../../../Services/dialog-service';
 @Component({
   selector: 'app-tabla-clientes',
   imports: [FormsModule, FormularioClientes],  // ⬅ IMPORTAR FORMULARIO
@@ -13,6 +14,7 @@ import { AuthService } from '../../../Services/auth-service';
 export class TablaClientes {
   private readonly client = inject(ClienteService);
   protected auth=inject(AuthService);
+  private readonly dialog = inject(DialogService);
 
   protected clientes: cliente[] = [];
 
@@ -91,14 +93,14 @@ export class TablaClientes {
   // ==========================
   //     ELIMINAR CLIENTE
   // ==========================
-  eliminarCliente(id: number) {
-    if (!confirm("¿Desea eliminar este cliente?")) return;
+  async eliminarCliente(id: number) {
+    if (!(await this.dialog.confirm("¿Desea eliminar este cliente?"))) return;
 
     this.client.eliminarCliente(id).subscribe({
       next: () => this.cargarClientes(),
       error: err => {
         console.error("Error eliminando cliente:", err);
-        alert("Error eliminando cliente");
+        this.dialog.alert("Error eliminando cliente");
       }
     });
   }

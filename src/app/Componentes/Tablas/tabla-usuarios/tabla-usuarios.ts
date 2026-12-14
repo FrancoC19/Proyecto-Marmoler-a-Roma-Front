@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { UsuarioService } from '../../../Services/usuarioService';
+import { DialogService } from '../../../Services/dialog-service';
 
 @Component({
   selector: 'app-tabla-usuarios',
@@ -14,6 +15,7 @@ export class TablaUsuarios {
 
   private readonly usuarioService = inject(UsuarioService);
   private readonly router = inject(Router);
+  private readonly dialog = inject(DialogService);
 
   usuarios: any[] = [];
   cargando = true;
@@ -35,8 +37,8 @@ export class TablaUsuarios {
     this.router.navigate(['/FormularioUsuarios', id]);
   }
 
-  eliminar(id: number) {
-    if (!confirm('¿Seguro que querés eliminar este usuario?')) return;
+  async eliminar(id: number) {
+    if (!(await this.dialog.confirm('¿Seguro que querés eliminar este usuario?'))) return;
 
     this.usuarioService.eliminar(id).subscribe({
       next: () => {

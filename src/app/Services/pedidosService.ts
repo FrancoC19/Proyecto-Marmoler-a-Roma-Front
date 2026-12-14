@@ -6,13 +6,15 @@ import { estadoPedido } from '../Models/estado';
 import { cliente } from '../Models/Cliente';
 import { pediDTO } from '../Models/PedidosDTO';
 import { PedidoFull } from '../Models/PedidoFull';
+import { cotizacionDTO, cotizacionResultado } from '../Models/Cotizacion';
+import { environment } from '../Enviroment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PedidosService {
   private readonly http=inject(HttpClient);
-  private readonly apiUrl='http://localhost:8080/Pedidos';
+  private apiUrl = `${environment.apiUrl}/Pedidos`;
   
   agregarPedido(pedido:pediDTO){
     return this.http.post(`${this.apiUrl}/Guardar`,pedido,{responseType:'text'})
@@ -72,15 +74,27 @@ export class PedidosService {
     })
   }
 
-  finalizarPedido(id:number) {
-  return this.http.put(`${this.apiUrl}/Finalizar/${id}`,{responseType: 'text'});
+  finalizarProceso(id:number, empleadoDni:number) {
+  return this.http.put(`${this.apiUrl}/FinalizarProceso/${id}`, { empleadoDni });
+  }
+
+  entregarPedido(id:number) {
+  return this.http.put(`${this.apiUrl}/EntregarPedido/${id}`, {});
   }
 
   getPendientesATerminar() {
     return this.http.get<pedidos[]>(`${this.apiUrl}/PendientesAterminar`);
   }
-  
+
+  getEnProceso() {
+    return this.http.get<pedidos[]>(`${this.apiUrl}/EnProceso`);
+  }
+
   getPedidosTerminados(){
   return this.http.get<pedidos[]>(`${this.apiUrl}/PedidosTerminados`);
+  }
+
+  cotizar(dto: cotizacionDTO){
+    return this.http.post<cotizacionResultado>(`${this.apiUrl}/Cotizar`, dto);
   }
 }

@@ -2,15 +2,16 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { tap } from 'rxjs';
 import { Usuario } from '../Models/Usuario';
+import { environment } from '../Enviroment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
 private readonly http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/auth';
+ private apiUrl = `${environment.apiUrl}/auth`;
 
-  login(correo: string, password: string) {
+login(correo: string, password: string) {
     return this.http
       .post<{ token: string }>(`${this.apiUrl}/login`, { correo, password })
       .pipe(

@@ -2,6 +2,7 @@ import { Component, effect, inject, input, output } from '@angular/core';
 import { EmpleadosService } from '../../../Services/EmpleadosService';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { empleado } from '../../../Models/Empleado';
+import { DialogService } from '../../../Services/dialog-service';
 
 @Component({
   selector: 'app-formulario-empleados',
@@ -12,6 +13,7 @@ import { empleado } from '../../../Models/Empleado';
 export class FormularioEmpleados {
   private readonly client=inject(EmpleadosService);
   private readonly fb=inject(FormBuilder);
+  private readonly dialog=inject(DialogService);
 
   readonly empleados= input<empleado>();
   readonly isEditing= input(false);
@@ -61,21 +63,21 @@ export class FormularioEmpleados {
       return this.form.touched;
     }
 
-    handleSubmit(){
+    async handleSubmit(){
       if(this.form.invalid){
-        alert("El formulario es invalido");
+        await this.dialog.alert("El formulario es invalido");
         return;
       }
-        if(confirm("desea confirmar los datos?")){
+        if(await this.dialog.confirm("¿Desea confirmar los datos?")){
       const empleado=this.form.getRawValue();
       if(this.isEditing()){
         this.client.modificarEmpleado(this.empleados()?.dni!,empleado).subscribe((e)=>{
-          alert("Empleado Modificado correctamente");
+          this.dialog.alert("Empleado Modificado correctamente");
           this.edited.emit(e);
         });
       }else{
         this.client.agregarEmpleado(empleado).subscribe((e)=>{
-          alert("Empleado Cargado Correctamente");
+          this.dialog.alert("Empleado Cargado Correctamente");
           this.edited.emit(e);
         })
       }

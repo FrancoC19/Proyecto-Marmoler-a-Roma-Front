@@ -3,6 +3,7 @@ import { ClienteService } from '../../../Services/ClienteService';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { cliente } from '../../../Models/Cliente';
 import { Direccion } from '../../../Models/Direccion';
+import { DialogService } from '../../../Services/dialog-service';
 
 @Component({
   selector: 'app-formulario-clientes',
@@ -14,6 +15,7 @@ export class FormularioClientes {
 
   private readonly client = inject(ClienteService);
   private readonly fb = inject(FormBuilder);
+  private readonly dialog = inject(DialogService);
 
   // Inputs y output como empleados
   readonly clientes = input<cliente>();
@@ -88,36 +90,36 @@ export class FormularioClientes {
   }
 
   // ====== Submit ======
-  handleSubmit() {
+  async handleSubmit() {
     if (this.form.invalid) {
-      alert("El formulario es inválido");
+      await this.dialog.alert("El formulario es inválido");
       return;
     }
 
-    if (!confirm("¿Desea confirmar los datos?")) {
+    if (!(await this.dialog.confirm("¿Desea confirmar los datos?"))) {
       return;
     }
 
     // Cast EXACTO al modelo cliente
     const clienteData: cliente = this.form.getRawValue() as cliente;
-    
+
 
     if (this.isEditing()) {
        this.client.modificarCliente(clienteData.dni, clienteData)
     .subscribe({
       next: (c) => {
-        alert("Cliente modificado correctamente");
+        this.dialog.alert("Cliente modificado correctamente");
         this.edited.emit(c);
       },
       error: (err) => {
         console.error("ERROR AL MODIFICAR CLIENTE:", err);
-        alert("Error al modificar cliente. Mirá la consola.");
+        this.dialog.alert("Error al modificar cliente. Mirá la consola.");
       }
     });
     } else {
       this.client.agregarCliente(clienteData)
         .subscribe((c) => {
-          alert("Cliente agregado correctamente");
+          this.dialog.alert("Cliente agregado correctamente");
           this.edited.emit(c);
         });
     }

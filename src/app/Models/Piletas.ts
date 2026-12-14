@@ -1,3 +1,5 @@
+import { Ambiente, Instalacion } from './Catalogo';
+
 export interface piletas{
     id?:number,
     marca:string,
@@ -6,5 +8,8 @@ export interface piletas{
     ancho:number,
     profundidad:number,
     valor:number,
-    cantidad:number
+    costo?:number | null,
+    cantidad:number,
+    ambiente:Ambiente,
+    instalacion?:Instalacion | null
 }

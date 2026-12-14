@@ -5,11 +5,16 @@
   box-sizing: border-box;
 }
 
-/* Layout general con flex */
-:host {
+/* Layout general con flex: hace que el footer quede pegado abajo
+   incluso en páginas con poco contenido */
+html, body {
+  height: 100%;
+}
+
+app-root {
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* ocupa toda la ventana */
+  min-height: 100vh;
 }
 
 /* Header fijo */

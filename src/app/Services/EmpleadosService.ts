@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { empleado } from '../Models/Empleado';
 import { registerInjectable } from '@angular/core/primitives/di';
+import { environment } from '../Enviroment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EmpleadosService {
   private readonly http=inject(HttpClient);
-  private readonly apiUrl='http://localhost:8080/Empleado';
+ private apiUrl = `${environment.apiUrl}/Empleado`;
 
   agregarEmpleado(empleado:empleado){
     return this.http.post<empleado>(`${this.apiUrl}/Guardar`,empleado);

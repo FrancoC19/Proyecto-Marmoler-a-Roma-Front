@@ -1,0 +1,28 @@
+@if (dialog.state(); as s) {
+  <div class="dialog-overlay">
+    <div class="dialog-box">
+      <div class="dialog-titlebar">
+        <span class="material-symbols-outlined align-middle">storefront</span>
+        Sistema
+      </div>
+      <p class="dialog-message">{{ s.message }}</p>
+      @if (s.kind === 'select') {
+        <select
+          class="dialog-select"
+          [value]="dialog.selected()"
+          (change)="dialog.setSelected($any($event.target).value)"
+        >
+          @for (opt of s.options; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      }
+      <div class="dialog-actions">
+        @if (s.kind === 'confirm' || s.kind === 'select') {
+          <button class="dialog-btn dialog-btn-secondary" (click)="dialog.cancel()">Cancelar</button>
+        }
+        <button class="dialog-btn dialog-btn-primary" (click)="dialog.accept()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+}

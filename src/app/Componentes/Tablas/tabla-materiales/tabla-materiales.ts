@@ -3,6 +3,7 @@ import { MaterialesService } from '../../../Services/MaterialesService';
 import { material } from '../../../Models/Materiales';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../Services/auth-service';
+import { DialogService } from '../../../Services/dialog-service';
 
 @Component({
   selector: 'app-tabla-materiales',
@@ -14,8 +15,10 @@ export class TablaMateriales {
   private readonly client = inject(MaterialesService);
   private readonly router = inject(Router);
   protected auth=inject(AuthService);
+  private readonly dialog = inject(DialogService);
 
   protected materiales: material[] = [];
+  protected mensajeError: string | null = null;
 
   // filtros
   filtroNombre = '';
@@ -27,6 +30,7 @@ export class TablaMateriales {
   }
 
   cargarMateriales() {
+    this.mensajeError = null;
     this.client.getAll().subscribe({
       next: data => this.materiales = data,
       error: err => console.error('Error cargando materiales:', err)
@@ -36,10 +40,11 @@ export class TablaMateriales {
   buscarPorNombre(nombre: string) {
     if (!nombre) return this.cargarMateriales();
 
+    this.mensajeError = null;
     this.client.getMaterialByNombre(nombre).subscribe({
       next: data => this.materiales = [data],
       error: () => {
-        alert("Material no encontrado");
+        this.mensajeError = "Material no encontrado";
         this.materiales = [];
       }
     });
@@ -48,10 +53,11 @@ export class TablaMateriales {
   buscarPorTipo(tipo: string) {
     if (!tipo) return this.cargarMateriales();
 
+    this.mensajeError = null;
     this.client.getTipoMaterial(tipo).subscribe({
       next: data => this.materiales = data,
       error: () => {
-        alert("No hay materiales de ese tipo");
+        this.mensajeError = "No hay materiales de ese tipo";
         this.materiales = [];
       }
     });
@@ -60,10 +66,11 @@ export class TablaMateriales {
   buscarPorPrecio(precio: number) {
     if (precio == null) return this.cargarMateriales();
 
+    this.mensajeError = null;
     this.client.getPrecioMaterial(precio).subscribe({
       next: data => this.materiales = data,
       error: () => {
-        alert("No hay materiales con ese precio");
+        this.mensajeError = "No hay materiales con ese precio";
         this.materiales = [];
       }
     });
@@ -75,8 +82,8 @@ export class TablaMateriales {
   }
 
   // Eliminar por nombre (podés cambiar a id si querés más seguro)
-  eliminarMaterial(nombre: string) {
-    if (!confirm("¿Desea eliminar este material?")) return;
+  async eliminarMaterial(nombre: string) {
+    if (!(await this.dialog.confirm("¿Desea eliminar este material?"))) return;
 
     this.client.deleteByNombre(nombre).subscribe({
       next: () => this.cargarMateriales(),

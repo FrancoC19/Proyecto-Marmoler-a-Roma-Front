@@ -1,0 +1,60 @@
+<div class="filtros-container">
+  <input type="text" placeholder="Buscar por marca, modelo o código" #inputTexto
+         (input)="filtroTexto = inputTexto.value">
+
+  <select #selAmbiente (change)="filtroAmbiente = selAmbiente.value">
+    <option value="">Todos los ambientes</option>
+    <option value="COCINA">Cocina</option>
+    <option value="BANIO">Baño</option>
+  </select>
+
+  <select #selTipo (change)="filtroTipo = selTipo.value">
+    <option value="">Todos los tipos</option>
+    <option value="MONOCOMANDO">Monocomando</option>
+    <option value="MEZCLADORA">Mezcladora</option>
+    <option value="BICOMANDO">Bicomando</option>
+  </select>
+
+  <button (click)="cargarGriferias()">Actualizar</button>
+</div>
+
+<div class="tabla-container">
+  <h2>Listado de Griferías</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Código</th>
+        <th>Ambiente</th>
+        <th>Tipo</th>
+        <th>Costo</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (g of griferiasFiltradas; track g.id) {
+        <tr>
+          <td>{{ g.id }}</td>
+          <td>{{ g.marca }}</td>
+          <td>{{ g.modelo }}</td>
+          <td>{{ g.codigo }}</td>
+          <td>{{ ambienteLabel[g.ambiente] }}</td>
+          <td>{{ tipoLabel[g.tipo] }}</td>
+          <td>{{ g.costo | currency:'ARS':'symbol-narrow':'1.0-0' }}</td>
+          <td>{{ g.precio | currency:'ARS':'symbol-narrow':'1.0-0' }}</td>
+          <td [class.stock-bajo]="g.cantidad <= 1">{{ g.cantidad }}</td>
+          <td>
+            <button (click)="editarGriferia(g.id!)">Editar</button>
+            @if(auth.esAdmin()){
+            <button (click)="eliminarGriferia(g.id!)">Eliminar</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

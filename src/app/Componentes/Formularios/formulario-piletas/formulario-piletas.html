@@ -13,6 +13,19 @@
         @if(getmodelo().hasError('required')&&(getdirty()||gettouched())){
             <span>El modelo es requerido</span>
         }
+        <label for="ambiente">Ambiente: </label>
+        <select id="ambiente" formControlName="ambiente">
+            <option value="BANIO">Baño</option>
+            <option value="COCINA">Cocina</option>
+        </select>
+
+        @if(form.controls.ambiente.value === 'BANIO'){
+            <label for="instalacion">Instalación: </label>
+            <select id="instalacion" formControlName="instalacion">
+                <option value="APOYO">De apoyo</option>
+                <option value="BAJO_MESADA">Bajo mesada</option>
+            </select>
+        }
 
         <label for="largo">Largo: </label>
         <input type="number" id="largo" placeholder="Ingrese el largo.." formControlName="largo">
@@ -59,6 +72,12 @@
         @if(getvalor().hasError('min')){
             <span>El valor no puede ser negativo</span>
         }}
+
+         <label for="costo">Costo: </label>
+        <input type="number" id="costo" placeholder="Ingrese el costo.." formControlName="costo">
+        @if(getcosto().hasError('min') && (getdirty()||gettouched())){
+            <span>El costo no puede ser negativo</span>
+        }
 
         <label for="stock">Stock: </label>
         <input type="number" id="stock" placeholder="Ingrese el stock.." formControlName="cantidad">

@@ -19,6 +19,10 @@
   <button class="btn-filtro" (click)="cargarMateriales()">Mostrar todos</button>
 </div>
 
+@if (mensajeError) {
+  <p class="mensaje-error">{{ mensajeError }}</p>
+}
+
 <div class="tabla-container">
   <h2>Listado de Materiales</h2>
   <table>

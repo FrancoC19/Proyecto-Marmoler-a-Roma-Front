@@ -1,0 +1,31 @@
+<div class="buscador">
+  <div class="caja" (click)="buscar.focus()">
+    @for (o of elegidas(); track o.id) {
+      <span class="chip">
+        {{ o.etiqueta }}
+        <button type="button" (click)="quitar(o.id); $event.stopPropagation()">×</button>
+      </span>
+    }
+    <input #buscar type="text"
+           [placeholder]="elegidas().length ? '' : placeholder()"
+           [value]="texto()"
+           (input)="texto.set(buscar.value); abierto.set(true)"
+           (focus)="abierto.set(true)"
+           (keydown.enter)="enter($event)"
+           (keydown.backspace)="borrar()"
+           (keydown.escape)="abierto.set(false)">
+  </div>
+
+  @if (abierto()) {
+    <ul class="lista">
+      @for (o of filtradas(); track o.id) {
+        <li (click)="agregar(o.id); buscar.focus()">
+          <span>{{ o.etiqueta }}</span>
+          <small>{{ o.detalle }}</small>
+        </li>
+      } @empty {
+        <li class="vacio">Sin resultados</li>
+      }
+    </ul>
+  }
+</div>

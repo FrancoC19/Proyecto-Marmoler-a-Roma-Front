@@ -1,0 +1,64 @@
+<form [formGroup]="form" (ngSubmit)="handleSubmit()">
+    <fieldset>
+        <legend>{{ isEditing() ? 'Editar' : 'Nuevo' }} Grupo de Precio</legend>
+
+        <label for="tipoMaterial">Tipo de material:</label>
+        <select id="tipoMaterial" formControlName="tipoMaterial">
+            <option value="">Seleccione tipo</option>
+            @for (tipo of tiposMateriales; track $index) {
+                <option [value]="tipo">{{tipo}}</option>
+            }
+        </select>
+        @if(gettipo().hasError('required')&&(getdirty()||gettouched())){
+            <span>El tipo de material es requerido</span>
+        }
+
+        <label for="nombre">Nombre del grupo:</label>
+        <input type="text" id="nombre" placeholder="Ej: Nacional, Grupo 3..." formControlName="nombre">
+        @if(getdirty()||gettouched()){
+            @if(getnombre().hasError('required')){
+                <span>El nombre es requerido</span>
+            }
+            @if(getnombre().hasError('minlength')){
+                <span>El nombre debe tener al menos 2 caracteres</span>
+            }
+        }
+
+        <label for="precio">Precio por m²:</label>
+        <input type="number" id="precio" placeholder="Ingrese el precio..." formControlName="precioPorM2">
+        @if(getdirty()||gettouched()){
+            @if(getprecio().hasError('required')){
+                <span>El precio es requerido</span>
+            }
+            @if(getprecio().hasError('min')){
+                <span>El precio no puede ser cero o negativo</span>
+            }
+        }
+        <label for="moneda">Moneda:</label>
+        <select id="moneda" formControlName="moneda">
+        @for (m of monedas; track m) {
+        <option [value]="m">{{m}}</option>
+        }
+        </select>
+@if(getmoneda().hasError('required')&&(getdirty()||gettouched())){
+    <span>La moneda es requerida</span>
+}
+        <label>
+  <input type="radio" formControlName="precioCompartido" [value]="true">
+  Precio compartido (todos los materiales del grupo cuestan igual)
+</label>
+<label>
+  <input type="radio" formControlName="precioCompartido" [value]="false">
+  Precio individual (cada material tiene su propio precio, esto es solo una categoría)
+</label>
+
+
+@if (getcompartido().value) {
+  <label for="precio">Precio por m² (compartido):</label>
+  <input type="number" id="precio" placeholder="Ingrese el precio..." formControlName="precioPorM2">
+}
+
+        <button type="submit" [disabled]="form.invalid">{{ isEditing() ? 'Guardar cambios' : 'Crear grupo' }}</button>
+        <button type="reset">Limpiar</button>
+    </fieldset>
+</form>

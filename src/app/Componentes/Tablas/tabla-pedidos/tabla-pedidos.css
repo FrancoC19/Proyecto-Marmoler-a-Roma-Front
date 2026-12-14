@@ -103,6 +103,27 @@ tbody td button:hover {
   background-color: #a00000;
 }
 
+/* Badge de estado */
+.estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.estado.EN_PROCESO {
+  background-color: #1e6fd9;
+}
+
+.estado.PENDIENTE_DE_ENTREGA {
+  background-color: #e08a1e;
+}
+
+.estado.ENTREGADO {
+  background-color: #2e9e44;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .filtros-container {
@@ -149,13 +170,6 @@ tbody td button:hover {
     width: 100%;
     margin-bottom: 10px;
   }
-  .estado {
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-weight: bold;
-  color: #fff;
-}
-
 }
 
 

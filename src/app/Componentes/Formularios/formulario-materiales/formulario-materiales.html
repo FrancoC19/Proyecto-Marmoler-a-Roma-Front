@@ -3,7 +3,7 @@
         <legend>Materiales</legend>
 
         <label for="nombre">Nombre del material: </label>
-        <input type=" text" id="nombre" placeholder="Ingrese el nombre ..." formControlName="nombreMaterial">
+        <input type="text" id="nombre" placeholder="Ingrese el nombre ..." formControlName="nombreMaterial">
         @if(getdirty()||gettouched()){
             @if(getnombre().hasError('required')){
             <span>El nombre es requerido</span>
@@ -13,25 +13,46 @@
             }
         }
 
-        <label for="valor">Valor Metro Cuadrado: </label>
-        <input type="number" id="valor" placeholder="Ingrese el valor.." formControlName="valorMetroCuadrado">
-        @if(getdirty()||gettouched()){
-            @if(getvalorMetroCuadrado().hasError('required')){
-            <span>El valor del metro cuadrado es requerido</span>
-            }
-            @if(getvalorMetroCuadrado().hasError('min')){
-                <span>El valor no puede ser negativo</span>
-            }
-        }
-
         <label for="tipoMaterial">Tipo de material:</label>
         <select id="tipoMaterial" formControlName="tipoMaterial">
+            <option value="">Seleccione tipo</option>
             @for (tipo of tiposMateriales; track $index) {
                 <option [value]="tipo">{{tipo}}</option>
             }
         </select>
-        @if(getTipoMaterial().hasError('required')&&(getdirty()||gettouched())){
+        @if(gettipo().hasError('required')&&(getdirty()||gettouched())){
             <span>El tipo de material es requerido</span>
+        }
+
+        <label for="grupoPrecio">Grupo / Categoría de precio:</label>
+        <select id="grupoPrecio" formControlName="grupoPrecioId">
+            <option [value]="null">Seleccione grupo</option>
+            @for (grupo of gruposDisponibles(); track grupo.id) {
+                <option [value]="grupo.id">
+                    {{grupo.nombre}}
+                    @if (grupo.precioCompartido) { (${{grupo.precioPorM2}} {{grupo.moneda}}) }
+                    @else { (precio individual) }
+                </option>
+            }
+        </select>
+        @if(getgrupo().hasError('required')&&(getdirty()||gettouched())){
+            <span>El grupo de precio es requerido</span>
+        }
+        @if(gettipo().value && gruposDisponibles().length === 0){
+            <span>No hay grupos de precio cargados para este tipo de material</span>
+        }
+
+        @if (grupoSeleccionado() && !grupoSeleccionado()!.precioCompartido) {
+            <label for="precioIndividual">Precio por m² de este material ({{grupoSeleccionado()!.moneda}}):</label>
+            <input type="number" id="precioIndividual" placeholder="Ingrese el precio..." formControlName="precioPorM2Individual">
+            @if(getdirty()||gettouched()){
+                @if(getprecioIndividual().hasError('required')){
+                    <span>El precio es requerido para este tipo de material</span>
+                }
+                @if(getprecioIndividual().hasError('min')){
+                    <span>El precio no puede ser cero o negativo</span>
+                }
+            }
         }
 
         <button type="submit" [disabled]="form.invalid">Agregar</button>

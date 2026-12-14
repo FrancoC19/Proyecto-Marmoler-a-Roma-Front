@@ -1,12 +1,39 @@
-footer{
-    position: flex;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background-color:#5b0b0b;
-    color: white;
-    text-align: center;
-    padding: 10px 0;
-    font-family: "Roboto", sans-serif;
-    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+.app-footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+.app-footer-brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.app-footer-credit {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.app-footer-copy {
+  font-weight: 400;
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+
+.app-footer-divider {
+  opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+  .app-footer-content {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .app-footer-divider {
+    display: none;
+  }
 }

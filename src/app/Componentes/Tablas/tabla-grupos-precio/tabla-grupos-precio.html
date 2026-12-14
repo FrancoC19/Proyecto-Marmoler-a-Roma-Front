@@ -1,0 +1,56 @@
+<div class="filtros-container">
+  <select #filtroTipo (change)="buscarPorTipo(filtroTipo.value)">
+    <option value="">Todos los tipos</option>
+    @for (tipo of tiposMateriales; track $index) {
+      <option [value]="tipo">{{tipo}}</option>
+    }
+  </select>
+
+  <button  (click)="cargarGrupos()">Limpiar filtro</button>
+</div>
+
+<div class="tabla-container">
+  <h2>Grupos de Precio</h2>
+  <button class="btn-nuevo" (click)="nuevoGrupo()">+ Nuevo grupo</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tipo</th>
+        <th>Nombre</th>
+        <th>Precio por m²</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (grupo of grupos; track grupo.id) {
+        <tr>
+          <td data-label="Tipo">{{ grupo.tipoMaterial }}</td>
+          <td data-label="Nombre">{{ grupo.nombre }}</td>
+          <td data-label="Precio">
+            @if (grupo.precioCompartido) {
+              {{ grupo.precioPorM2 | currency:'USD':'symbol':'1.0-2' }}
+            } @else {
+              <span class="precio-individual">Precio individual</span>
+            }
+          </td>
+          <td data-label="Estado">
+            <span class="estado" [class.activo]="grupo.activo" [class.inactivo]="!grupo.activo">
+              {{ grupo.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td data-label="Acciones">
+    <button (click)="editarGrupo(grupo.id)">Editar</button>
+    <button (click)="aplicarAumento(grupo)">Aplicar aumento</button>
+    <button (click)="toggleEstado(grupo)">{{ grupo.activo ? 'Desactivar' : 'Activar' }}</button>
+</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">No hay grupos de precio cargados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

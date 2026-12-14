@@ -1,13 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, model } from '@angular/core';
 import { piletas } from '../Models/Piletas';
+import { environment } from '../Enviroment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PiletasService {
   private readonly http=inject(HttpClient);
-  private readonly apiURL='http://localhost:8080/Piletas';
+  private apiURL = `${environment.apiUrl}/Piletas`;
 
   agregarPiletas(pileta:piletas){
     return this.http.post<piletas>(`${this.apiURL}/Guardar`,pileta);

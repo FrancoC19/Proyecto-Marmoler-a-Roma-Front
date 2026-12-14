@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { cliente } from '../Models/Cliente';
 import { Direccion } from '../Models/Direccion';
+import { environment } from '../Enviroment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ClienteService {
   private readonly http=inject(HttpClient);
-  private readonly apiUrl='http://localhost:8080/Cliente';
+ private apiUrl = `${environment.apiUrl}/Cliente`;
 
   agregarCliente(cliente:cliente){
     return this.http.post<cliente>(`${this.apiUrl}/Guardar`,cliente);

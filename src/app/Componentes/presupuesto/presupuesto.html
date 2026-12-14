@@ -1,0 +1,106 @@
+<div class="contenedor-form">
+  <div class="card-form ancho">
+
+    <h2 class="titulo-form">Presupuesto</h2>
+
+    <form [formGroup]="form" class="formulario">
+
+      <div class="fila">
+        <div><label>Cliente</label><input type="text" formControlName="cliente"></div>
+        <div><label>Teléfono</label><input type="text" formControlName="telefono" placeholder="5492231234567"></div>
+      </div>
+
+      <h4>Mesadas</h4>
+      <div formArrayName="mesadas" class="items-adicionales">
+        @for (m of mesadas.controls; track $index) {
+          <div [formGroupName]="$index" class="item-adicional fila4">
+            <div><label>Descripción</label><input type="text" formControlName="descripcion"></div>
+            <div><label>Largo (cm)</label><input type="number" formControlName="largo" min="0"></div>
+            <div><label>Ancho (cm)</label><input type="number" formControlName="ancho" min="0"></div>
+            <div><label>Cant.</label><input type="number" formControlName="cantidad" min="1"></div>
+            <button type="button" class="btn-quitar" (click)="quitarMesada($index)">Quitar</button>
+          </div>
+        }
+      </div>
+      <button type="button" class="btn-agregar" (click)="agregarMesada()">+ Agregar mesada</button>
+      <p class="resumen">Total: <strong>{{ m2Total().toFixed(2) }} m²</strong> · <strong>{{ mlTotal().toFixed(2) }} ml</strong></p>
+
+        <h4>Materiales a comparar</h4>
+      <app-buscador-multiple
+        [opciones]="opcionesMateriales"
+        [(seleccionados)]="materialesSel"
+        placeholder="Escribí para buscar un material..." />
+
+      <h4>Mano de obra</h4>
+      <div formArrayName="items" class="items-adicionales">
+        @for (it of items.controls; track $index) {
+          <div [formGroupName]="$index" class="item-adicional fila4">
+            <div>
+              <label>Ítem</label>
+              <select formControlName="itemAdicionalId" (change)="alElegirItem($index)">
+                <option [value]="null">Seleccione</option>
+                @for (cat of itemsCatalogo; track cat.id) {
+                  <option [value]="cat.id">{{ cat.nombre }}</option>
+                }
+              </select>
+            </div>
+            <div><label>Cantidad</label><input type="number" formControlName="cantidad" min="0" step="0.01"></div>
+            <button type="button" class="btn-quitar" (click)="quitarItem($index)">Quitar</button>
+          </div>
+        }
+      </div>
+      <button type="button" class="btn-agregar" (click)="agregarItem()">+ Agregar mano de obra</button>
+
+      <button type="button" class="btn-calcular" [disabled]="calculando()" (click)="calcular()">
+        {{ calculando() ? 'Calculando...' : 'Calcular presupuesto' }}
+      </button>
+
+      @if (error()) { <div class="error-cotizacion">{{ error() }}</div> }
+    </form>
+
+    @if (opciones().length > 0) {
+      <h3 class="sec">Opciones</h3>
+      <div class="tarjetas">
+        @for (o of opciones(); track o.material.id) {
+          <div class="tarjeta" [class.elegida]="elegida() === o.material.id" (click)="elegida.set(o.material.id!)">
+            <h4>{{ o.material.nombreMaterial }}</h4>
+            <p>Material <span>{{ o.res.totalMaterial | currency:o.res.moneda:'symbol':'1.0-2' }}</span></p>
+            <p>Mano de obra <span>{{ o.res.totalManoDeObra | currency:o.res.moneda:'symbol':'1.0-2' }}</span></p>
+            <p class="total">Total <span>{{ o.res.total | currency:o.res.moneda:'symbol':'1.0-2' }}</span></p>
+          </div>
+        }
+      </div>
+
+      <h3 class="sec">Complementos opcionales</h3>
+      <p class="aviso">Estos precios se suman al de la opción que elijan.</p>
+
+      <h4>Piletas</h4>
+      <app-buscador-multiple
+        [opciones]="opcionesPiletas"
+        [(seleccionados)]="piletasSel"
+        placeholder="Buscar pileta..." />
+
+      <h4>Griferías</h4>
+      <app-buscador-multiple
+        [opciones]="opcionesGriferias"
+        [(seleccionados)]="griferiasSel"
+        placeholder="Buscar grifería (nombre o código)..." />
+
+      <div class="resultado-cotizacion">
+        <p>Complementos elegidos: <strong>{{ totalComplementos() | currency:'ARS':'symbol-narrow':'1.0-0' }}</strong></p>
+        @if (opcionElegida(); as oe) {
+          @if (oe.res.moneda === 'ARS') {
+            <p class="total">Total con {{ oe.material.nombreMaterial }}:
+              <strong>{{ oe.res.total + totalComplementos() | currency:'ARS':'symbol-narrow':'1.0-0' }}</strong></p>
+          }
+        }
+      </div>
+
+       <div class="acciones">
+        <button type="button" class="btn-calcular" (click)="descargarPdf()">Descargar PDF</button>
+        <button type="button" class="btn-agregar" (click)="compartirPdf()">Compartir PDF</button>
+        <button type="button" class="btn-agregar" (click)="abrirWhatsapp()">Abrir WhatsApp</button>
+      </div>
+    }
+  </div>
+</div>

@@ -48,7 +48,7 @@ pedidos: pedidosTabla[] = [];
           });
         }
         // Traer nombre del empleado
-        if (p.empleado.dni) {
+        if (p.empleado?.dni) {
           this.empleadosService.getByDni(p.empleado.dni).subscribe(e => {
             p.empleadoNombre = e.nombre;
           });

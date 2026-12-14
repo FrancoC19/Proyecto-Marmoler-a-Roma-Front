@@ -39,6 +39,14 @@
   background-color: #a00000;
 }
 
+.mensaje-error {
+  max-width: 1000px;
+  margin: 10px auto;
+  color: #b00020;
+  font-weight: bold;
+  text-align: center;
+}
+
 /* Contenedor de la tabla */
 .tabla-container {
   background-color: #fff;

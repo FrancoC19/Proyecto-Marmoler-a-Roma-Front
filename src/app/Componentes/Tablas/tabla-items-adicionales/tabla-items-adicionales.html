@@ -1,0 +1,38 @@
+<div class="tabla-container">
+  <h2>Items Adicionales (Mano de Obra)</h2>
+  <button class="btn-nuevo"  (click)="nuevoItem()">+ Nuevo ítem</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Forma de cálculo</th>
+        <th>Precio</th>
+        <th>Moneda</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items; track item.id) {
+        <tr>
+          <td data-label="Nombre">{{ item.nombre }}</td>
+          <td data-label="Forma de cálculo">{{ etiquetaTipo(item.tipoCalculo) }}</td>
+          <td data-label="Precio">{{ item.precio | currency:item.moneda:'symbol':'1.0-2' }}</td>
+          <td data-label="Moneda">{{ item.moneda }}</td>
+          <td data-label="Estado">
+            <span class="estado" [class.activo]="item.activo" [class.inactivo]="!item.activo">
+              {{ item.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td data-label="Acciones">
+            <button (click)="editarItem(item.id!)">Editar</button>
+            <button (click)="toggleEstado(item)">{{ item.activo ? 'Desactivar' : 'Activar' }}</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6">No hay ítems adicionales cargados.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

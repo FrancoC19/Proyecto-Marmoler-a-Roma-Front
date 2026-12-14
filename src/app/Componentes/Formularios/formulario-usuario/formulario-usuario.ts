@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UsuarioService } from '../../../Services/usuarioService';
+import { DialogService } from '../../../Services/dialog-service';
 import { Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 
@@ -17,6 +18,7 @@ export class FormularioUsuario {
   private readonly usuarioService = inject(UsuarioService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly dialog = inject(DialogService);
 
   form!: FormGroup;
   id!: number | null;
@@ -47,7 +49,7 @@ export class FormularioUsuario {
         },
         error: (err) => {
           console.error(err);
-          alert("No se pudo cargar el usuario");
+          this.dialog.alert("No se pudo cargar el usuario");
         }
       });
     }
@@ -61,13 +63,13 @@ export class FormularioUsuario {
     // ============ EDITAR ============
     if (this.modoEdicion && this.id) {
       this.usuarioService.modificar(this.id, usuario).subscribe({
-        next: () => {
-          alert("Usuario modificado correctamente");
+        next: async () => {
+          await this.dialog.alert("Usuario modificado correctamente");
           this.router.navigateByUrl('/TablaUsuarios');
         },
         error: (err) => {
           console.error(err);
-          alert("Error al modificar el usuario");
+          this.dialog.alert("Error al modificar el usuario");
         }
       });
       return;
@@ -75,13 +77,13 @@ export class FormularioUsuario {
 
     // ============ CREAR ============
     this.usuarioService.guardar(usuario).subscribe({
-      next: () => {
-        alert("Usuario guardado correctamente");
+      next: async () => {
+        await this.dialog.alert("Usuario guardado correctamente");
         this.router.navigateByUrl('/TablaUsuarios');
       },
       error: (err) => {
         console.error(err);
-        alert("Error al guardar el usuario");
+        this.dialog.alert("Error al guardar el usuario");
       }
     });
   }

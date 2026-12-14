@@ -35,7 +35,7 @@
 
   <label>Teléfono</label>
   <input type="text" formControlName="telefono">
-  @if(gettelefono().hasError('required')){
+  @if(gettelefono().hasError('required')&&(getdirty()||gettouched())){
     <span>El telefono es requerido</span>
   }
 

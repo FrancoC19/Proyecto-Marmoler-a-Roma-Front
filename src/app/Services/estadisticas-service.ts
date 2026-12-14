@@ -2,12 +2,13 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { MetrosPorMaterial } from '../Models/MetrosPorMaterial';
 import { PedidosPorEstado } from '../Models/PedidosPorEstado';
+import { environment } from '../Enviroment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EstadisticasService {
-  private apiUrl ='http://localhost:8080/Estadisticas';
+  private apiUrl = `${environment.apiUrl}/Estadisticas`;
   private http=inject(HttpClient);
 
 

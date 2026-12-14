@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../Services/auth-service';
+import { DialogService } from '../../Services/dialog-service';
 import { Router } from '@angular/router';
 
 
@@ -13,6 +14,7 @@ import { Router } from '@angular/router';
 export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
+  private readonly dialog = inject(DialogService);
   private  router= inject(Router);
 
   form= this.fb.nonNullable.group({
@@ -20,9 +22,9 @@ export class Login {
     password:['',[Validators.required]]
   });
 
-  handleLogin(){
+  async handleLogin(){
   if(this.form.invalid){
-    alert("Completa todos los campos");
+    await this.dialog.alert("Completa todos los campos");
     return;
   }
   const {correo, password} = this.form.getRawValue();
@@ -31,13 +33,13 @@ export class Login {
       localStorage.setItem('token',response.token);
       this.router.navigateByUrl(`/TablaPedidos`);
     },
-    error:(err)=>{
+    error:async (err)=>{
       if(err.status === 403){   // token expirado o inválido
         localStorage.removeItem('token');
-        alert("Tu sesión expiró. Inicia sesión nuevamente.");
+        await this.dialog.alert("Tu sesión expiró. Inicia sesión nuevamente.");
         this.router.navigate(['/login']);
       } else {
-        alert("Error en inicio de sesión");
+        this.dialog.alert("Error en inicio de sesión");
       }
       console.error(err);
     }

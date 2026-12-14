@@ -1,0 +1,28 @@
+<div class="buscador">
+  <div class="caja">
+    <input #buscar type="text" autocomplete="off"
+           [placeholder]="placeholder()"
+           [disabled]="deshabilitado()"
+           [value]="abierto() ? texto() : etiqueta()"
+           (focus)="abrir(buscar)"
+           (input)="texto.set(buscar.value)"
+           (keydown.enter)="enter($event)"
+           (keydown.escape)="cerrar()">
+    @if (valor() !== null && !deshabilitado()) {
+      <button type="button" class="x" (click)="limpiar()" aria-label="Quitar">×</button>
+    }
+  </div>
+
+  @if (abierto()) {
+    <ul class="lista">
+      @for (o of filtradas(); track o.id) {
+        <li [class.activa]="o.id === valor()" (click)="elegir(o.id)">
+          <span>{{ o.etiqueta }}</span>
+          <small>{{ o.detalle }}</small>
+        </li>
+      } @empty {
+        <li class="vacio">Sin resultados</li>
+      }
+    </ul>
+  }
+</div>

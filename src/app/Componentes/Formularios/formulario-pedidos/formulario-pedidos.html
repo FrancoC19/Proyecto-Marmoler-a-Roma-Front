@@ -35,52 +35,35 @@
         <span>El cliente es requerido</span>
       }
 
-      <label>Empleado</label>
-      <select formControlName="empleado">
-        <option [value]="">Seleccione un empleado</option>
-        @for (e of empleados; track $index) {
-          <option [value]="e.dni">
-            {{ e.nombre }} — {{ e.rolesEmpleado }} (DNI: {{ e.dni }})
-          </option>
-        }
-      </select>
-      @if(form.controls.empleado.hasError('required') && (form.dirty || form.touched)) {
-        <span>El empleado es requerido</span>
-      }
-
       <label>Material</label>
-      <select formControlName="material">
-        <option [value]="null">Seleccione un material</option>
-        @for (mat of materiales; track $index) {
-          <option [value]="mat.id">
-            {{ mat.nombreMaterial }} — ${{ mat.valorMetroCuadrado }}
-          </option>
-        }
-      </select>
+      <app-buscador-simple formControlName="material"
+  [opciones]="opcionesMateriales"
+  placeholder="Escribí para buscar un material..." />
       @if(form.controls.material.hasError('required') && (form.dirty || form.touched)) {
         <span>El material es requerido</span>
       }
 
-      <label>Piletas:</label>
-      <select formControlName="pileta">
-        <option [value]="null">Seleccione una pileta</option>
-        @for (p of piletas; track $index) {
-          <option [value]="p.id">
-            {{ p.marca }} — {{ p.modelo }} (Stock: {{ p.cantidad }})
-          </option>
-        }
-        <option>Cliente</option>
-      </select>
-       @if(form.controls.pileta.hasError('required') && (form.dirty || form.touched)) {
-        <span>La pileta es requerida</span>
-      }
+      <label>Pileta</label>
+<app-buscador-simple formControlName="pileta"
+  [opciones]="opcionesPiletas"
+  placeholder="Buscar pileta (vacío = sin pileta)..." />
 
       <label>Grifería</label>
-      <input type="text" formControlName="griferia" />
-      @if(form.controls.griferia.hasError('required') && (form.dirty || form.touched)) {
-        <span>La grifería es requerida</span>
-      }
+<select formControlName="griferiaOrigen">
+  <option value="CLIENTE">Del cliente (escribir)</option>
+  <option value="MARMOLERIA">De la marmolería</option>
+</select>
 
+@if (form.controls.griferiaOrigen.value === 'MARMOLERIA') {
+  <app-buscador-simple formControlName="griferiaId"
+    [opciones]="opcionesGriferias"
+    placeholder="Buscar una de nuestras griferías..." />
+}
+
+<label>Tipo / detalle</label>
+<input type="text" formControlName="griferia"
+  [readonly]="form.controls.griferiaOrigen.value === 'MARMOLERIA'"
+  placeholder="Ej: monocomando, mezcladora...">
       <label>Moldura</label>
       <input type="text" formControlName="moldura" />
       @if(form.controls.moldura.hasError('required') && (form.dirty || form.touched)) {
@@ -102,11 +85,9 @@
         <span>La fecha de entrega es requerida</span>
       }
 
-      <label>Fecha de emisión</label>
+      <label>Fecha de emisión (hoy)</label>
       <input type="date" formControlName="fechaEmision" />
-      @if(form.controls.fechaEmision.hasError('required') && (form.dirty || form.touched)) {
-        <span>La fecha de emisión es requerida</span>
-      }
+      <span class="hint">Se completa automáticamente con la fecha actual</span>
 
       <label>Metros cuadrados</label>
       <input type="number" formControlName="metrosCuadrados" />
@@ -163,6 +144,42 @@
       <!-- ==================== OBSERVACIONES ==================== -->
       <label>Observaciones</label>
       <textarea formControlName="observaciones"></textarea>
+
+      <div [formGroup]="itemsForm">
+  <h4>Mano de obra / Adicionales</h4>
+
+  <div formArrayName="seleccionados">
+    @for (control of seleccionadosArray.controls; track $index) {
+      <div [formGroupName]="$index" class="item-adicional-row">
+        <label>
+          <input type="checkbox" formControlName="incluido">
+          {{ control.get('nombre')?.value }}
+        </label>
+
+        @if (control.get('incluido')?.value && control.get('tipoCalculo')?.value !== 'FIJO') {
+          <input type="number" formControlName="cantidad"
+                 [placeholder]="'Cantidad en ' + etiquetaUnidad(control.get('tipoCalculo')?.value)">
+        }
+      </div>
+    }
+  </div>
+
+  <h5>Casos puntuales (no catalogados)</h5>
+  <div formArrayName="manuales">
+    @for (control of manualesArray.controls; track $index) {
+      <div [formGroupName]="$index" class="item-manual-row">
+        <input type="text" formControlName="descripcionManual" placeholder="Descripción">
+        <input type="number" formControlName="precioManual" placeholder="Precio">
+        <select formControlName="monedaManual">
+          <option value="ARS">ARS</option>
+          <option value="USD">USD</option>
+        </select>
+        <button type="button" (click)="eliminarItemManual($index)">Quitar</button>
+      </div>
+    }
+  </div>
+  <button type="button" (click)="agregarItemManual()">+ Agregar caso puntual</button>
+</div>
 
       <!-- ==================== BOTÓN ==================== -->
       <button type="submit">

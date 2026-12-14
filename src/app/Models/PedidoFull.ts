@@ -9,10 +9,11 @@ export interface PedidoFull {
 
   observaciones: string;
   cliente: cliente;
-  empleado: empleado;
+  empleado: empleado | null;
 
   material: material;
-  pileta: piletas;
+  pileta: piletas | null;
+  piletaDeCliente?: boolean;
 
   griferia: string;
   moldura: string;

@@ -5,6 +5,18 @@
   <input type="text" placeholder="Buscar por modelo" #inputModelo>
   <button (click)="buscarPorModelo(inputModelo.value)">Buscar</button>
 
+  <select #selAmbiente (change)="filtroAmbiente = selAmbiente.value">
+    <option value="">Todos los ambientes</option>
+    <option value="BANIO">Baño</option>
+    <option value="COCINA">Cocina</option>
+  </select>
+
+  <select #selInstalacion (change)="filtroInstalacion = selInstalacion.value">
+    <option value="">Toda instalación</option>
+    <option value="APOYO">De apoyo</option>
+    <option value="BAJO_MESADA">Bajo mesada</option>
+  </select>
+
   <button (click)="cargarPiletas()">Mostrar todos</button>
 </div>
 
@@ -16,25 +28,31 @@
         <th>ID</th>
         <th>Marca</th>
         <th>Modelo</th>
+        <th>Ambiente</th>
+        <th>Instalación</th>
         <th>Largo</th>
         <th>Ancho</th>
         <th>Profundidad</th>
+        <th>Costo</th>
         <th>Valor</th>
         <th>Stock</th>
         <th>Acciones</th>
       </tr>
     </thead>
     <tbody>
-      @for (p of piletasList; track $index) {
+      @for (p of piletasFiltradas; track p.id) {
         <tr>
           <td>{{ p.id }}</td>
           <td>{{ p.marca }}</td>
           <td>{{ p.modelo }}</td>
+          <td>{{ ambienteLabel[p.ambiente] }}</td>
+          <td>{{ p.instalacion ? instalacionLabel[p.instalacion] : '-' }}</td>
           <td>{{ p.largo }}</td>
           <td>{{ p.ancho }}</td>
           <td>{{ p.profundidad }}</td>
-          <td>{{ p.valor }}</td>
-          <td>{{ p.cantidad }}</td>
+          <td>{{ p.costo != null ? (p.costo | currency:'ARS':'symbol-narrow':'1.0-0') : '-' }}</td>
+          <td>{{ p.valor| currency:'ARS':'symbol-narrow':'1.0-0' }}</td>
+          <td [class.stock-bajo]="p.cantidad <= 1">{{ p.cantidad }}</td>
           <td>
             <button (click)="editarPileta(p.id!)">Editar</button>
             @if(auth.esAdmin()){
@@ -46,4 +64,3 @@
     </tbody>
   </table>
 </div>
-

@@ -11,9 +11,10 @@ export interface pedidos {
   observaciones?: string;
 
   cliente: { dni: number | null };
-  empleado: { dni: number | null };
+  empleado: { dni: number | null } | null;
   material: { id: number | null };
-  pileta: { id: number | null };
+  pileta: { id: number | null }|null;
+  piletaDeCliente?: boolean;
 
   griferia?: string;
   moldura?: string;

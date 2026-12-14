@@ -1,0 +1,162 @@
+/* ======== CONTENEDOR CENTRADO ======== */
+.contenedor-form {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+  margin-bottom: 60px;
+}
+
+/* ======== TARJETA ======== */
+.card-form {
+  width: 560px;
+  background: #ffffff;
+  padding: 30px 40px;
+  border: 2px solid #5b0a0a;
+  border-radius: 15px;
+
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+}
+
+/* ======== TÍTULO ======== */
+.titulo-form {
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #5b0a0a;
+  font-family: Arial, sans-serif;
+}
+
+/* ======== CAMPOS ======== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formulario label {
+  font-weight: 600;
+  margin-bottom: -5px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.formulario h4 {
+  margin: 10px 0 -5px 0;
+  color: #5b0a0a;
+}
+
+/* ======== ÍTEMS ADICIONALES ======== */
+.items-adicionales {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-adicional {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #e0d0d0;
+  border-radius: 8px;
+  background: #fbf7f7;
+}
+
+.btn-quitar {
+  align-self: flex-end;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #b3b3b3;
+  color: white;
+  border: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-quitar:hover {
+  background-color: #8f8f8f;
+}
+
+.btn-agregar {
+  width: auto;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #640000;
+  border: 2px solid #640000;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-agregar:hover {
+  background-color: #f5e6e6;
+}
+
+/* ======== BOTÓN CALCULAR ======== */
+.formulario button[type="submit"] {
+  width: 180px;
+  margin: 0 auto;
+  margin-top: 10px;
+  padding: 10px 20px;
+  border-radius: 8px;
+
+  background-color: #640000;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.formulario button[type="submit"]:hover {
+  background-color: #470000;
+}
+
+.formulario button[type="submit"]:disabled {
+  background-color: #a06060;
+  cursor: not-allowed;
+}
+
+/* ======== RESULTADO ======== */
+.resultado-cotizacion {
+  margin-top: 10px;
+  padding: 16px 20px;
+  border: 2px solid #5b0a0a;
+  border-radius: 10px;
+  background: #fbf7f7;
+}
+
+.resultado-cotizacion h3 {
+  margin-top: 0;
+  color: #5b0a0a;
+}
+
+.resultado-cotizacion p {
+  margin: 4px 0;
+}
+
+.resultado-cotizacion .total {
+  margin-top: 10px;
+  font-size: 18px;
+  border-top: 1px solid #e0d0d0;
+  padding-top: 10px;
+}
+
+.error-cotizacion {
+  color: #b00020;
+  font-weight: 600;
+  text-align: center;
+}

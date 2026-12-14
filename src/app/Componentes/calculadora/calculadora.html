@@ -1,0 +1,102 @@
+<div class="contenedor-form">
+  <div class="card-form">
+
+    <h2 class="titulo-form">Calculadora de cotización</h2>
+
+    <form [formGroup]="form" (ngSubmit)="calcular()" class="formulario">
+
+      <label>Material</label>
+      <select formControlName="material">
+        <option [value]="null">Seleccione un material</option>
+        @for (mat of materiales; track $index) {
+          <option [value]="mat.id">
+            {{ mat.nombreMaterial }} — ${{ mat.valorMetroCuadrado }}
+          </option>
+        }
+      </select>
+      @if(form.controls.material.hasError('required') && (form.dirty || form.touched)) {
+        <span>El material es requerido</span>
+      }
+
+      <label>Metros cuadrados</label>
+      <input type="number" formControlName="metrosCuadrados" min="0" step="0.01" />
+      @if(form.controls.metrosCuadrados.hasError('min') && (form.dirty || form.touched)) {
+        <span>Los metros cuadrados no pueden ser negativos</span>
+      }
+
+      <label>Pileta (opcional)</label>
+      <select formControlName="pileta">
+        <option [value]="null">Sin pileta</option>
+        @for (p of piletas; track $index) {
+          <option [value]="p.id">
+            {{ p.marca }} — {{ p.modelo }}
+          </option>
+        }
+      </select>
+
+      <h4>Mano de obra / adicionales</h4>
+
+      <div formArrayName="items" class="items-adicionales">
+        @for (item of items.controls; track $index) {
+          <div [formGroupName]="$index" class="item-adicional">
+            <label>Tipo</label>
+            <select formControlName="modo">
+              <option value="catalogo">Del catálogo</option>
+              <option value="manual">Manual / puntual</option>
+            </select>
+
+            @if (item.get('modo')?.value === 'catalogo') {
+              <label>Ítem</label>
+              <select formControlName="itemAdicionalId">
+                <option [value]="null">Seleccione un ítem</option>
+                @for (cat of itemsCatalogo; track cat.id) {
+                  <option [value]="cat.id">
+                    {{ cat.nombre }} — {{ cat.moneda }} {{ cat.precio }}
+                  </option>
+                }
+              </select>
+
+              <label>Cantidad</label>
+              <input type="number" formControlName="cantidad" min="0" step="0.01" [placeholder]="placeholderCantidad(item)" />
+            } @else {
+              <label>Descripción</label>
+              <input type="text" formControlName="descripcionManual" />
+
+              <label>Precio</label>
+              <input type="number" formControlName="precioManual" min="0" step="0.01" />
+
+              <label>Moneda</label>
+              <select formControlName="monedaManual">
+                <option value="ARS">ARS</option>
+                <option value="USD">USD</option>
+              </select>
+            }
+
+            <button type="button" class="btn-quitar" (click)="quitarItem($index)">Quitar ítem</button>
+          </div>
+        }
+      </div>
+
+      <button type="button" class="btn-agregar" (click)="agregarItem()">+ Agregar ítem</button>
+
+      <button type="submit" [disabled]="calculando()">
+        {{ calculando() ? 'Calculando...' : 'Calcular' }}
+      </button>
+
+      @if (error()) {
+        <div class="error-cotizacion">{{ error() }}</div>
+      }
+
+      @if (resultado(); as r) {
+        <div class="resultado-cotizacion">
+          <h3>Resultado</h3>
+          <p>Material: {{ r.moneda }} {{ r.totalMaterial | number:'1.2-2' }}</p>
+          <p>Pileta: {{ r.moneda }} {{ r.totalPileta | number:'1.2-2' }}</p>
+          <p>Mano de obra: {{ r.moneda }} {{ r.totalManoDeObra | number:'1.2-2' }}</p>
+          <p class="total"><strong>Total: {{ r.moneda }} {{ r.total | number:'1.2-2' }}</strong></p>
+        </div>
+      }
+
+    </form>
+  </div>
+</div>

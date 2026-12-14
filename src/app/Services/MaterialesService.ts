@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { material } from '../Models/Materiales';
+import { environment } from '../Enviroment';
 
 
 @Injectable({
@@ -8,7 +9,7 @@ import { material } from '../Models/Materiales';
 })
 export class MaterialesService {
   private readonly http=inject(HttpClient);  
-  private readonly apiUrl='http://localhost:8080/Materiales'
+  private apiUrl = `${environment.apiUrl}/Materiales`
 
   agregarMaterial(material : material){
     return this.http.post<material>(`${this.apiUrl}/Guardar`,material);

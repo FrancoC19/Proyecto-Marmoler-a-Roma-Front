@@ -17,6 +17,11 @@
   box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
 }
 
+.hint {
+  font-size: 12px;
+  color: #777;
+}
+
 /* ======== TÍTULO ======== */
 .titulo-form {
   text-align: center;
@@ -68,4 +73,168 @@
 
 .formulario button:hover {
   background-color: #470000;
+}
+/* ======== SUGERENCIAS DE CLIENTE ======== */
+.sugerencias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.sugerencias li {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.sugerencias li:last-child {
+  border-bottom: none;
+}
+
+.sugerencias li:hover {
+  background-color: #f3e6e6;
+}
+
+.seleccionado {
+  background-color: #f3e6e6;
+  border-left: 3px solid #5b0a0a;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ======== MANO DE OBRA / ADICIONALES ======== */
+.formulario h4 {
+  margin: 10px 0 0;
+  padding-top: 15px;
+  border-top: 1px solid #e0d5d5;
+  color: #5b0a0a;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+}
+
+.formulario h5 {
+  margin: 10px 0 -5px;
+  color: #5b0a0a;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.item-adicional-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+.item-adicional-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.item-adicional-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #640000;
+  cursor: pointer;
+}
+
+.item-adicional-row input[type="number"] {
+  width: 140px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.item-manual-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px dashed #c9a3a3;
+  border-radius: 6px;
+  background-color: #fdf7f7;
+}
+
+.item-manual-row input[type="text"] {
+  flex: 2;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.item-manual-row input[type="number"] {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.item-manual-row select {
+  flex: 0 0 80px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.item-manual-row button {
+  width: auto;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 13px;
+  background-color: #a33;
+  border-radius: 6px;
+}
+
+.item-manual-row button:hover {
+  background-color: #7a1111;
+}
+
+.formulario > div button[type="button"] {
+  width: auto;
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  background-color: transparent;
+  color: #640000;
+  border: 1px solid #640000;
+}
+
+.formulario > div button[type="button"]:hover {
+  background-color: #640000;
+  color: white;
+}
+
+@media (max-width: 560px) {
+  .item-adicional-row,
+  .item-manual-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .item-adicional-row input[type="number"],
+  .item-manual-row input,
+  .item-manual-row select {
+    width: 100%;
+  }
 }

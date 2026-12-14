@@ -1,7 +1,11 @@
+import { grupoPrecio } from "./grupoPrecio";
 
 export interface material{
     id?:number,
     nombreMaterial:string,
-    valorMetroCuadrado:number,
-    tipoMaterial:string
+    tipoMaterial:string,
+    grupoPrecioId?:number,
+    grupoPrecio?: grupoPrecio,
+    precioPorM2Individual?:number,
+    valorMetroCuadrado?:number
 }
